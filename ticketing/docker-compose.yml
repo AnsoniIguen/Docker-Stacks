@@ -1,0 +1,27 @@
+services:
+  glpi:
+    image: diouxx/glpi:latest
+    container_name: glpi
+    ports:
+      - "8080:80"
+    volumes:
+      - glpi_data:/var/www/html
+    depends_on:
+      - glpi-db
+    restart: unless-stopped
+
+  glpi-db:
+    image: mariadb:10.11
+    container_name: glpi-db
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-changeme}
+      MARIADB_DATABASE: glpi
+      MARIADB_USER: ${DB_USER:-glpi}
+      MARIADB_PASSWORD: ${DB_PASSWORD:-changeme}
+    volumes:
+      - glpi_db_data:/var/lib/mysql
+    restart: unless-stopped
+
+volumes:
+  glpi_data:
+  glpi_db_data:
